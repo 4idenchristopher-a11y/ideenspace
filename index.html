@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>aideen's little space</title>
+
+  <!-- FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #C9E9E7;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      padding: 40px;
+      overflow-x: hidden;
+    }
+
+    .box {
+      background: white;
+      padding: 22px;
+      border-radius: 18px;
+      max-width: 330px;
+      margin: auto;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+      animation: floatIn 1.2s ease;
+      transition: 0.3s;
+    }
+
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    img {
+      width: 220px;
+      border-radius: 20px;
+      margin-bottom: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      color: #6B7F7F;
+      font-size: 20px;
+      margin-top: 10px;
+    }
+
+    p {
+      font-size: 13px;
+      color: #6B7F7F;
+      line-height: 1.6;
+    }
+
+    .divider {
+      margin: 12px 0;
+      font-size: 12px;
+      opacity: 0.5;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    /* mood jar */
+    .mood-title {
+      font-size: 12px;
+      opacity: 0.7;
+      margin-top: 16px;
+    }
+
+    .mood-buttons span {
+      font-size: 22px;
+      margin: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .mood-buttons span:hover {
+      transform: scale(1.2);
+    }
+
+    .mood-jar {
+      margin-top: 10px;
+      min-height: 55px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.5);
+      padding: 8px;
+      font-size: 18px;
+    }
+
+    #moodText {
+      font-size: 12px;
+      margin-top: 8px;
+      opacity: 0.7;
+    }
+
+    .ngl-btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 9px 20px;
+      background: #C9E9E7;
+      color: #6B7F7F;
+      border-radius: 25px;
+      font-size: 12px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .ngl-btn:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <img src="dino.jpg">
+
+    <p id="typing-name"></p>
+    <p id="typing-desc"></p>
+
+    <div class="divider">──── ✿ ────</div>
+
+    <h1>hello there 💗</h1>
+
+    <p>
+      this is my little space,<br>
+      dibuat cuma buat fun & senang-senang 🌸
+    </p>
+
+    <p>
+      kadang suka diem,<br>
+      kadang rame sendiri,<br>
+      and that's okay 🤍
+    </p>
+
+    <audio controls>
+      <source src="soft.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- MOOD JAR -->
+    <div class="divider">──── mood jar ────</div>
+
+    <p class="mood-title">how are you feeling right now?</p>
+
+    <div class="mood-buttons">
+  <span onclick="addMood('😩')">😩</span>
+  <span onclick="addMood('😔')">😔</span>
+  <span onclick="addMood('🙂')">🙂</span>
+  <span onclick="addMood('😌')">😌</span>
+  <span onclick="addMood('🤗')">🤗</span>
+  <span onclick="addMood('🥰')">🥰</span>
+  <span onclick="addMood('😚')">😚</span>
+</div>
+
+    <div class="mood-jar" id="moodJar"></div>
+    <p id="moodText"></p>
+
+    <div class="divider">──── say something ────</div>
+
+    <p style="font-size:11px; opacity:0.7;">
+      kamu juga bisa ninggalin pesan anonim 🤍
+    </p>
+
+    <a href="https://ngl.link/41deen" target="_blank" class="ngl-btn">
+      💭 leave a soft message
+    </a>
+
+    <p style="font-size:11px; opacity:0.6; margin-top:10px;">
+      ⋆｡˚ welcome to my tiny world ✨
+    </p>
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+/* typing */
+const text1 = "🌷 hi, i'm aideen";
+const text2 = "just a random soul wandering on the internet ✨";
+let i = 0, j = 0;
+
+function typeName() {
+  if (i < text1.length) {
+    document.getElementById("typing-name").innerHTML += text1.charAt(i++);
+    setTimeout(typeName, 80);
+  } else setTimeout(typeDesc, 300);
+}
+
+function typeDesc() {
+  if (j < text2.length) {
+    document.getElementById("typing-desc").innerHTML += text2.charAt(j++);
+    setTimeout(typeDesc, 60);
+  }
+}
+typeName();
+
+/* mood messages */
+const moodMessages = {
+  "😩": [
+    "you’ve been carrying too much for too long.",
+    "it’s okay to stop and breathe for a moment.",
+    "being tired doesn’t mean you failed.",
+    "you don’t have to fix everything today.",
+    "rest is part of surviving.",
+    "even opening this page took effort.",
+    "you’re allowed to feel exhausted."
+  ],
+  "😔": [
+    "sadness doesn’t make you weak.",
+    "your feelings deserve space.",
+    "it’s okay to feel low without explaining why.",
+    "this heaviness won’t stay forever.",
+    "you’re not alone in feeling this way.",
+    "quiet sadness is still valid.",
+    "you don’t have to smile here."
+  ],
+  "🙂": [
+    "being ‘okay’ is enough today.",
+    "neutral days still count.",
+    "you don’t need a reason to feel calm.",
+    "existing peacefully is valid.",
+    "you’re doing fine, honestly.",
+    "it’s okay to just float.",
+    "balance looks good on you."
+  ],
+  "😌": [
+    "this calm feels deserved.",
+    "let yourself stay here a bit.",
+    "peace suits you.",
+    "soft moments matter.",
+    "you earned this quiet.",
+    "breathe slowly, you’re safe.",
+    "nothing needs fixing right now."
+  ],
+  "🤗": [
+    "imagine being wrapped in warmth.",
+    "you deserve comfort.",
+    "you don’t have to go through things alone.",
+    "being held emotionally matters.",
+    "it’s okay to want closeness.",
+    "you’re safe right now.",
+    "this is your gentle space."
+  ],
+  "🥰": [
+    "your heart feels warm today.",
+    "this softness is beautiful.",
+    "hold onto what makes you smile.",
+    "joy looks gentle on you.",
+    "you’re glowing quietly.",
+    "it’s nice to see you like this.",
+    "this feeling deserves to stay."
+  ],
+  "😚": [
+    "a tiny kiss of comfort for you.",
+    "small joys are still joys.",
+    "affection can be soft and simple.",
+    "you’re allowed to enjoy this.",
+    "sweet moments count.",
+    "treat yourself kindly.",
+    "this feeling is yours."
+  ]
+};
+
+function addMood(emoji) {
+  const jar = document.getElementById("moodJar");
+  jar.innerHTML += `<span style="margin:2px;">${emoji}</span>`;
+
+  const messages = moodMessages[emoji];
+  const random = Math.floor(Math.random() * messages.length);
+  document.getElementById("moodText").innerText = messages[random];
+}
+</script>
+
+</body>
+</html>
